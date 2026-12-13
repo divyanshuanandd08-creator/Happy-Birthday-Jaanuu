@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172d">
+<title>Dhanvi — A Universe Made for You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap');
+:root{--ink:#0a1021;--navy:#151e38;--gold:#ead19b;--rose:#e9b5c7;--lilac:#c7b9ed;--cream:#fff5e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 15%,#65405d66,transparent 38%),radial-gradient(ellipse at 85% 75%,#354e7966,transparent 40%),linear-gradient(145deg,#080d1b,#19172f 55%,#101b31);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(1px 1px at 10% 20%,white 99%,transparent),radial-gradient(1px 1px at 80% 30%,white 99%,transparent),radial-gradient(2px 2px at 50% 70%,white 99%,transparent),radial-gradient(1px 1px at 30% 90%,white 99%,transparent);background-size:190px 190px}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:30px 14px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex;animation:appear .65s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{width:min(95vw,650px);padding:clamp(20px,4vw,38px);border:1px solid #ead19b44;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff07);backdrop-filter:blur(18px);box-shadow:0 25px 90px #0007,inset 0 1px #ffffff20}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif}h1{color:var(--gold);font-size:clamp(34px,7vw,55px);font-weight:500;line-height:1.05;margin:12px 0}h2{color:var(--rose);font-size:30px;font-weight:500}p{line-height:1.8;color:#f4e7e7}.script{font-family:'Great Vibes',cursive;color:var(--rose)}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:10px;text-transform:uppercase}
+button,.filebtn{border:1px solid #f3d8b877;color:#171323;background:linear-gradient(120deg,#f1d6a4,#eab6c9);padding:12px 21px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;margin:7px;transition:.2s;display:inline-block}
+button:hover,.filebtn:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+input[type=password],input[type=text]{width:85%;max-width:310px;padding:14px;border-radius:30px;border:1px solid #e9d09a88;background:#ffffff10;color:white;text-align:center;font-size:17px;outline:none;margin:12px 0}
+.small{font-size:12px;color:#c8b8c8}.big{font-size:54px}.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));width:0;z-index:50;transition:.4s}
+#puzzle{display:grid;grid-template-columns:repeat(2, min(31vw,125px));gap:8px;justify-content:center;margin:22px auto}.tile{width:min(31vw,125px);height:min(31vw,125px);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:39px;cursor:pointer;border:1px solid #f4d8a966;background:linear-gradient(145deg,#49364e,#202a49)}.tile.empty{background:#ffffff08;border:1px dashed #ffffff44}
+.candles,#balloons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:23px auto}.candle{font-size:42px;cursor:pointer;filter:drop-shadow(0 0 8px #ffd88b)}.candle.off{opacity:.3;filter:grayscale(1)}
+.balloon{width:58px;height:76px;border-radius:50% 50% 45% 45%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:inset -8px -8px 15px #0003;animation:bob 2s ease-in-out infinite alternate}.balloon:after{content:"";position:absolute;margin-top:85px;height:13px;border-left:1px solid #fff8}.balloon.popped{visibility:hidden}@keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}
+.popup{display:none;position:fixed;inset:0;z-index:60;background:#050815dd;align-items:center;justify-content:center;padding:18px}.popup.show{display:flex}
+.kiss{position:fixed;top:-45px;z-index:40;pointer-events:none;animation:rain linear forwards}@keyframes rain{to{transform:translateY(115vh) rotate(360deg);opacity:0}}
+#movieFrame{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#252849,#664b67);display:flex;align-items:center;justify-content:center;position:relative;margin:15px auto}
+#movieFrame img{width:100%;height:100%;object-fit:cover;display:none}#movieCaption{position:absolute;bottom:0;left:0;right:0;padding:18px 10px 13px;background:linear-gradient(transparent,#080b19dd);font-family:'Cormorant Garamond',serif;font-size:23px}
+.dots{display:flex;justify-content:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#ffffff55}.dot.on{background:var(--gold)}
+#constellation{width:100%;height:290px;background:radial-gradient(ellipse,#1c2a4a,#0a1021);border-radius:20px;touch-action:manipulation}
+.star{cursor:pointer;filter:drop-shadow(0 0 7px #fff3b0)}.note{min-height:44px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:23px}
+.castle{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.room{padding:20px 10px;border:1px solid #e9d09a55;border-radius:18px;background:#ffffff0b;cursor:pointer;min-height:110px}.room span{font-size:32px;display:block;margin-bottom:7px}
+#roomText{min-height:60px;color:var(--rose);line-height:1.7}
+#rhythm{width:100%;height:270px;background:linear-gradient(#10182d,#202344);border-radius:18px;position:relative;overflow:hidden;touch-action:manipulation}
+.lane{position:absolute;top:0;bottom:0;width:25%;border-left:1px solid #ffffff16}.notehit{position:absolute;font-size:27px;cursor:pointer;filter:drop-shadow(0 0 9px #f7d69d)}
+#musicBars{height:45px;display:flex;align-items:center;justify-content:center;gap:5px;margin:10px}.bar{width:5px;height:9px;background:var(--rose);border-radius:5px}.playing .bar{animation:eq .55s ease-in-out infinite alternate}.bar:nth-child(2n){animation-delay:.2s}.bar:nth-child(3n){animation-delay:.35s}@keyframes eq{to{height:38px}}
+#treeScene{min-height:560px;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#293658,transparent 60%),linear-gradient(#0c1429,#1a2940);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:15px}
+.moon{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffef0,#f0dfb6 60%,#c5b68d);box-shadow:0 0 35px #fff0c6aa,0 0 100px #e5d7b655}
+#treeSvg{width:min(100%,480px);z-index:2}.treeMsg{z-index:3}.treeMsg h1{font-size:clamp(28px,6vw,43px)}#clock{color:var(--gold);letter-spacing:2px}.ground{position:absolute;bottom:0;height:45px;width:100%;background:#172c35;border-radius:50% 50% 0 0}
+#claw{height:250px;position:relative;border:2px solid #e8cda0;border-radius:22px;background:linear-gradient(#29314d,#171d35);overflow:hidden;margin:18px auto}
+#claw:before{content:"";position:absolute;left:50%;top:0;height:155px;border-left:3px solid #e8d6b2}
+#clawArm{position:absolute;top:135px;left:calc(50% - 27px);font-size:42px;transition:.6s}
+#prize{font-size:38px;min-height:48px;margin:10px}
+#jar{font-size:90px;cursor:pointer;filter:drop-shadow(0 0 20px #f3d28b);transition:.3s}#jar:hover{transform:scale(1.08)}
+#reasonList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.reason{font-family:'Cormorant Garamond',serif;font-size:18px;background:#ffffff10;border:1px solid #ead19b55;border-radius:20px;padding:9px 13px;animation:appear .4s}
+#universe{height:300px;position:relative;border-radius:20px;background:radial-gradient(ellipse,#1d2b4b,#080d1b);overflow:hidden}
+.uStar{position:absolute;color:#fff0b8;cursor:pointer;text-shadow:0 0 13px #ffe8a0;font-size:24px;animation:twinkle 1.7s infinite alternate}@keyframes twinkle{to{opacity:.45;transform:scale(.8)}}
+#butterflyArea{height:300px;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(#172444,#273d4b)}
+.butterfly{position:absolute;font-size:32px;cursor:pointer;animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(35px,-35px) rotate(18deg)}}
+.letter{text-align:left;white-space:pre-line;line-height:1.95;color:#f5e8e8;font-size:15px}.signature{font-family:'Great Vibes',cursive;font-size:38px;color:var(--rose)}
+#targetArea{position:relative;height:220px;margin:20px auto;width:min(100%,380px);overflow:hidden;border-radius:20px;background:#ffffff08;border:1px solid #ffffff20;display:flex;align-items:center;justify-content:center}
+#arrow{position:absolute;left:-55px;top:50%;font-size:40px;opacity:0}#arrow.fly{animation:shoot .75s ease-in forwards}@keyframes shoot{to{left:calc(50% - 30px);opacity:1}}
+@media(max-width:430px){.card{padding:23px 15px}.letter{font-size:14px}.castle{gap:8px}.room{padding:15px 7px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<section class="screen active" id="s0"><div class="card">
+<div class="big">✦ 💌 ✦</div><div class="eyebrow">A universe made just for you</div>
+<h1>Welcome to your little world</h1><p>One secret code stands between you and a whole universe of surprises. ♡</p>
+<input id="pass" type="password" placeholder="Enter your passcode"><br>
+<button onclick="unlock()">Unlock your surprise ✨</button><p id="passError" class="small"></p>
+</div></section>
+
+<section class="screen" id="s1"><div class="card">
+<div class="eyebrow">01 · A birthday challenge</div><h1>The birthday cake puzzle</h1><p>Arrange the four cake pieces in the correct order!</p>
+<div id="puzzle"></div><p id="puzzleStatus" class="small">Tap a piece beside the empty space.</p>
+<button onclick="shufflePuzzle()">Shuffle</button><button id="puzzleNext" disabled onclick="go(2)">Cake completed! 🎂</button>
+</div></section>
+
+<section class="screen" id="s2"><div class="card">
+<div class="eyebrow">02 · Make a wish</div><h1>Blow out your candles</h1><p>Tap each candle and make your birthday wish. ✨</p>
+<div class="candles" id="candles"></div><p id="candleStatus" class="small">5 wishes waiting...</p>
+<button id="candleNext" disabled onclick="go(3)">Wish made ♡</button>
+</div></section>
+
+<section class="screen" id="s3"><div class="card">
+<div class="eyebrow">03 · Our little movie</div><h1>Our Little Movie 🎞</h1><p>Upload your favourite pictures. They'll become a tiny memory slideshow.</p>
+<label class="filebtn">Choose photos <input id="photos" type="file" accept="image/*" multiple hidden></label>
+<div id="movieFrame"><div id="moviePlaceholder">Your memories will appear here ♡</div><img id="movieImg"><div id="movieCaption"></div></div>
+<div class="dots" id="movieDots"></div><button onclick="prevPhoto()">Previous</button><button onclick="nextPhoto()">Next memory →</button>
+<p class="small">Add your photos to make this part personal.</p><button onclick="go(4)">Continue</button>
+</div></section>
+
+<section class="screen" id="s4"><div class="card">
+<div class="eyebrow">04 · Written in the stars</div><h1>Dhanvi's constellation ✨</h1><p>Tap the stars. Each one holds a little thing worth celebrating about you.</p>
+<svg id="constellation" viewBox="0 0 400 290" aria-label="A constellation of stars"></svg><div class="note" id="starNote">A little universe, named after you.</div>
+<button onclick="go(5)">Explore your castle →</button>
+</div></section>
+
+<section class="screen" id="s5"><div class="card">
+<div class="eyebrow">05 · Your own kingdom</div><h1>The little castle 🏰</h1><p>Every room has a tiny surprise. Explore them all.</p>
+<div class="castle">
+<div class="room" onclick="room(0)"><span>👑</span>Royal Hall</div><div class="room" onclick="room(1)"><span>🌷</span>Secret Garden</div>
+<div class="room" onclick="room(2)"><span>📚</span>Memory Library</div><div class="room" onclick="room(3)"><span>🌙</span>Moon Balcony</div>
+</div><div id="roomText">Choose a room to unlock its message.</div><button onclick="go(6)">Next surprise →</button>
+</div></section>
+
+<section class="screen" id="s6"><div class="card">
+<div class="eyebrow">06 · A little rhythm</div><h1>Rhythm of Love ♪</h1><p>Tap the falling notes before they reach the bottom. Every note makes a tiny sound.</p>
+<div id="rhythm"><div class="lane" style="left:0"></div><div class="lane" style="left:25%"></div><div class="lane" style="left:50%"></div><div class="lane" style="left:75%"></div></div>
+<p id="rhythmScore">Score: 0</p><button onclick="startRhythm()">Start / Restart</button><button onclick="stopRhythm()">Pause</button><button onclick="go(7)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s7"><div class="card">
+<div class="eyebrow">07 · A sky full of surprises</div><h1>Pop the birthday balloons 🎈</h1><p>Tap every balloon to reveal a little message.</p>
+<div id="balloons"></div><p id="balloonStatus" class="small">0 of 8 popped</p>
+</div></section>
+
+<section class="screen" id="s8"><div class="card">
+<div class="eyebrow">08 · A song for you</div><h1>Press play, birthday girl ♫</h1><p>Choose an audio file from your device and let it be the soundtrack to this moment.</p>
+<label class="filebtn">Choose a song <input id="songFile" type="file" accept="audio/*" hidden></label>
+<div id="musicBars" class="playing"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+<audio id="audio" controls style="display:none;width:100%"></audio><p id="songStatus" class="small">This space is waiting for your chosen song.</p>
+<p class="small">I picked this moment because some songs feel like a memory even before they happen.</p>
+<button onclick="toggleSong()">Play / Pause</button><button onclick="go(9)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s9"><div class="card">
+<div class="eyebrow">09 · Since December 18</div><h1>The December tree 🌳</h1><p>Tap the button and watch a little tree grow heart-shaped leaves.</p>
+<div id="treeScene"><div class="moon"></div><svg id="treeSvg" viewBox="0 0 500 390"><path d="M250 385 C240 320 260 270 250 220 C230 180 190 170 160 125 M250 240 C280 190 320 170 350 120 M250 280 C210 250 175 240 120 220 M250 300 C290 270 340 250 390 230 M250 220 C250 170 245 120 250 85" fill="none" stroke="#9a765c" stroke-width="13" stroke-linecap="round"/><g id="leaves"></g></svg><div class="ground"></div><div class="treeMsg"><h1>The world got luckier since December 18.</h1><div id="clock">00:00:00</div></div></div>
+<button onclick="growTree()">Grow more heart leaves ♡</button><p id="treeStatus" class="small"></p><button onclick="go(10)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s10"><div class="card">
+<div class="eyebrow">10 · A tiny prize for you</div><h1>Love claw machine 🎁</h1><p>Let's see what little gift the universe picked for you.</p>
+<div id="claw"><div id="clawArm">🪝</div></div><div id="prize">❔</div><p id="prizeText" class="small">Your mystery gift is waiting.</p>
+<button onclick="grabGift()">Grab a gift!</button><button onclick="go(11)">Next surprise →</button>
+</div></section>
+
+<section class="screen" id="s11"><div class="card">
+<div class="eyebrow">11 · Fifty little reasons</div><h1>A jar full of reasons 💗</h1><p>Tap the jar to reveal 50 little things that make you special.</p>
+<div id="jar" onclick="releaseReason()">🫙</div><p id="reasonCount" class="small">0 / 50 reasons revealed</p><div id="reasonList"></div>
+<button onclick="go(12)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s12"><div class="card">
+<div class="eyebrow">12 · Our universe</div><h1>A sky full of little reasons ✦</h1><p>Tap a star. Every one has a message for you.</p>
+<div id="universe"></div><div id="universeNote" class="note">Pick a star from our universe.</div><button onclick="go(13)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s13"><div class="card">
+<div class="eyebrow">13 · A garden of compliments</div><h1>Butterfly garden 🦋</h1><p>Tap the butterflies to reveal a little compliment.</p>
+<div id="butterflyArea"></div><div id="butterflyNote" class="note">A little butterfly has a message for you.</div><button onclick="go(14)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s14"><div class="card">
+<div class="eyebrow">14 · A birthday song</div><h1 class="script" style="font-size:48px">Happy birthday, Dhanvi Jaanu</h1><p class="letter">Today the stars look a little brighter,
+And the world feels a little new.
+A thousand wishes fill the sky,
+And every one is meant for you.
+
+May your laughter find a thousand reasons,
+May your dreams find open skies.
+May every chapter bring you wonder,
+And happiness light up your eyes.
+
+Happy birthday, Dhanvi.
+Keep being wonderfully you. ♡</p><button onclick="go(15)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s15"><div class="card">
+<div class="eyebrow">15 · A little shower of affection</div><h1>Rain of kisses 💋</h1><p>Tap the button and let the sky celebrate you.</p><div class="big">💗</div><p id="kissText" class="note">Ready for a little birthday magic?</p>
+<button onclick="kissRain()">Make it rain! 💋</button><button onclick="go(16)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s16"><div class="card">
+<div class="eyebrow">16 · Aim for the heart</div><h1>A little heart game 🏹</h1><p>Three arrows, one special target. Tap to shoot!</p>
+<div id="targetArea"><div style="font-size:70px">❤️</div><div id="arrow">➶</div></div><p id="arrowStatus" class="small">Hits: 0 / 3</p>
+<button id="shootBtn" onclick="shoot()">Shoot an arrow</button><button id="arrowNext" disabled onclick="go(17)">Continue →</button>
+</div></section>
+
+<section class="screen" id="s17"><div class="card">
+<div class="eyebrow">17 · A letter from me</div><h1>For you, Dhanvi ♡</h1>
+<p class="letter">Happy birthday, Dhanvi jaanu. ❤️
+
+I hope today reminds you how special you are and how much happiness you deserve. I'm genuinely grateful that our paths crossed. You've become someone whose presence can make an ordinary day feel memorable.
+
+I wish I could be there to celebrate every little moment with you today. Even from a distance, I hope this tiny website makes you feel celebrated, appreciated and loved.
+
+I hope we keep growing, learning and working hard for our dreams. I want us to encourage each other, respect each other, and build a future filled with peaceful days, laughter, trust and beautiful memories.
+
+Never stop chasing the things that make your eyes light up. Be proud of how far you've come, and always remember that you deserve kindness, respect and every good opportunity life brings.
+
+Thank you for being you. Here's to another year of your beautiful story.
+
+Happy birthday once again, Dhanvi. May this year be gentle, exciting and full of wonderful surprises. ♡</p>
+<div class="signature">Always cheering for you</div><button onclick="go(18)">One last surprise →</button>
+</div></section>
+
+<section class="screen" id="s18"><div class="card">
+<div class="eyebrow">18 · A little virtual visit</div><h1 class="script" style="font-size:54px">I'm virtually attending your birthday, my love.</h1>
+<div style="font-size:100px;margin:18px">🧑🏻‍🦱</div><p>Imagine me right there, cheering the loudest for you. Happy birthday, Dhanvi Jaanu! 🎂</p>
+<div class="big">🎉 💗 ✨</div><button onclick="go(0)">Replay your universe ↺</button>
+</div></section>
+
+<div class="popup" id="balloonPopup"><div class="card"><div class="big">🎈💗🎈</div><h1>You're so gorgeoussss</h1><p>And today, the whole universe is celebrating you.</p><button onclick="closeBalloon()">Awww, continue ♡</button></div></div>
+
+<script>
+  
+/* Navigation and passcode */
+let current=0;
+function go(n){
+  document.getElementById('s'+current).classList.remove('active');
+  current=n;
+  document.getElementById('s'+current).classList.add('active');
+  document.getElementById('progress').style.width=(n/18*100)+'%';
+  window.scrollTo(0,0);
+  if(n!==6)stopRhythm();
+}
+function unlock(){
+  if(document.getElementById('pass').value==='181209')go(1);
+  else document.getElementById('passError').textContent='That code does not look right. Try again ♡';
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+/* Cake puzzle */
+let board=[1,2,3,0];
+function drawPuzzle(){
+  let p=document.getElementById('puzzle');p.innerHTML='';
+  board.forEach((v,i)=>{
+    let d=document.createElement('div');d.className='tile'+(v===0?' empty':'');
+    d.textContent=['','🍒','🍰','🕯️'][v]||'';
+    d.onclick=()=>moveTile(i);p.appendChild(d);
+  });
+  if(board.join(',')==='1,2,3,0'){
+    document.getElementById('puzzleStatus').textContent='Perfect! The cake is complete. 🎂';
+    document.getElementById('puzzleNext').disabled=false;
+  }else document.getElementById('puzzleNext').disabled=true;
+}
+function moveTile(i){
+  let z=board.indexOf(0);
+  if(Math.abs(i-z)===1&&Math.floor(i/2)===Math.floor(z/2)||Math.abs(i-z)===2){
+    [board[i],board[z]]=[board[z],board[i]];drawPuzzle();
+  }
+}
+function shufflePuzzle(){
+  board=[1,2,3,0];
+  for(let i=0;i<35;i++){
+    let z=board.indexOf(0),opts=[z-2,z+2];
+    if(z%2===0)opts.push(z+1);else opts.push(z-1);
+    opts=opts.filter(x=>x>=0&&x<4);
+    let j=opts[Math.floor(Math.random()*opts.length)];
+    [board[z],board[j]]=[board[j],board[z]];
+  }
+  drawPuzzle();
+}
+drawPuzzle();
+
+/* Candles */
+let candleCount=5;
+for(let i=0;i<5;i++){
+  let c=document.createElement('span');c.className='candle';c.textContent='🕯️';
+  c.onclick=()=>{
+    if(c.classList.contains('off'))return;
+    c.classList.add('off');c.textContent='💨';candleCount--;
+    document.getElementById('candleStatus').textContent=candleCount+' wishes waiting...';
+    if(!candleCount){
+      document.getElementById('candleStatus').textContent='All wishes made. May they come true! ✨';
+      document.getElementById('candleNext').disabled=false;
+    }
+  };
+  document.getElementById('candles').appendChild(c);
+}
+
+/* Photo slideshow */
+let photos=[],photoIndex=0;
+document.getElementById('photos').addEventListener('change',e=>{
+  photos=Array.from(e.target.files||[]);photoIndex=0;showPhoto();
+});
+function showPhoto(){
+  let img=document.getElementById('movieImg'),placeholder=document.getElementById('moviePlaceholder'),caption=document.getElementById('movieCaption'),dots=document.getElementById('movieDots');
+  dots.innerHTML='';
+  if(!photos.length){img.style.display='none';placeholder.style.display='block';caption.textContent='';return}
+  placeholder.style.display='none';img.style.display='block';
+  img.src=URL.createObjectURL(photos[photoIndex]);
+  caption.textContent='A little memory worth keeping ♡';
+  photos.forEach((p,i)=>{let d=document.createElement('span');d.className='dot'+(i===photoIndex?' on':'');dots.appendChild(d)});
+}
+function nextPhoto(){if(photos.length){photoIndex=(photoIndex+1)%photos.length;showPhoto()}}
+function prevPhoto(){if(photos.length){photoIndex=(photoIndex-1+photos.length)%photos.length;showPhoto()}}
+
+/* Constellation */
+const svg=document.getElementById('constellation');
+const pts=[[60,70],[130,40],[200,85],[280,45],[350,90],[90,180],[180,155],[260,200],[340,170],[200,250]];
+const traits=['Your kindness','Your smile','Your courage','Your dreams','Your curiosity','Your warmth','Your creativity','Your determination','Your individuality','Simply being you'];
+pts.forEach((p,i)=>{
+  if(i){
+    let l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',pts[i-1][0]);l.setAttribute('y1',pts[i-1][1]);
+    l.setAttribute('x2',p[0]);l.setAttribute('y2',p[1]);
+    l.setAttribute('stroke','#b6b5df');l.setAttribute('stroke-opacity','.45');l.setAttribute('stroke-width','1.5');svg.appendChild(l);
+  }
+  let c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%2?5:7);
+  c.setAttribute('fill','#fff0b4');c.setAttribute('class','star');
+  c.onclick=()=>document.getElementById('starNote').textContent=traits[i];svg.appendChild(c);
+});
+function room(i){
+  let msgs=['The royal hall: You deserve a crown for being wonderfully you. 👑','The garden room: May your days bloom with happiness and peace. 🌷','The memory library: Every little memory is a page worth keeping. 📚','The moon balcony: Even the moon looks a little less bright tonight. 🌙'];
+  document.getElementById('roomText').textContent=msgs[i];
+}
+
+/* Rhythm game — tap-the-falling-notes game */
+let rhythmTimer=null,rhythmMover=null,notes=[],score=0,ctx=null;
+function tone(freq=440){
+  try{
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+    let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.type='sine';
+    g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.19);
+  }catch(e){}
+}
+function startRhythm(){
+  stopRhythm();score=0;document.getElementById('rhythmScore').textContent='Score: 0';
+  let area=document.getElementById('rhythm');notes=[];let tick=0;
+  rhythmTimer=setInterval(()=>{
+    tick++;if(tick%7===0)return;
+    let n=document.createElement('div');n.className='notehit';n.textContent='♪';
+    let lane=Math.floor(Math.random()*4);n.style.left=(lane*25+8)+'%';n.style.top='-30px';n.dataset.lane=lane;area.appendChild(n);
+    let y=-30;let obj={el:n,lane,y};notes.push(obj);n.onclick=()=>hitNote(obj);
+  },650);
+  rhythmMover=setInterval(()=>{
+    if(!rhythmTimer){clearInterval(rhythmMover);rhythmMover=null;return}
+    notes.forEach(o=>{o.y+=4;o.el.style.top=o.y+'px';if(o.y>270){o.el.remove();notes=notes.filter(x=>x!==o)}});
+  },45);
+}
+function hitNote(o){
+  if(!notes.includes(o))return;o.el.remove();notes=notes.filter(x=>x!==o);
+  score++;document.getElementById('rhythmScore').textContent='Score: '+score;tone([392,440,494,523][o.lane]);
+}
+function stopRhythm(){
+  if(rhythmTimer){clearInterval(rhythmTimer);rhythmTimer=null}
+  if(rhythmMover){clearInterval(rhythmMover);rhythmMover=null}
+  notes.forEach(o=>o.el.remove());notes=[];
+}
+
+/* Balloons */
+let popped=0;const colors=['#d58ba8','#8f91ce','#d5ad75','#8bb6ba','#bd8bbd','#d88c85','#8d9fc9','#d7b2a0'];
+colors.forEach(c=>{
+  let b=document.createElement('div');b.className='balloon';b.style.background=c;b.textContent='✦';
+  b.onclick=()=>{
+    if(b.classList.contains('popped'))return;
+    b.classList.add('popped');popped++;
+    document.getElementById('balloonStatus').textContent=popped+' of 8 popped';
+    if(popped===8)setTimeout(()=>document.getElementById('balloonPopup').classList.add('show'),300);
+  };
+  document.getElementById('balloons').appendChild(b);
+});
+function closeBalloon(){document.getElementById('balloonPopup').classList.remove('show');go(8)}
+
+/* Song player */
+const audio=document.getElementById('audio'),bars=document.getElementById('musicBars');
+document.getElementById('songFile').addEventListener('change',e=>{
+  if(e.target.files[0]){
+    audio.src=URL.createObjectURL(e.target.files[0]);audio.style.display='block';
+    document.getElementById('songStatus').textContent='Your selected song is ready. Press play.';
+  }
+});
+function toggleSong(){
+  if(!audio.src){document.getElementById('songStatus').textContent='Choose an audio file first.';return}
+  if(audio.paused)audio.play();else audio.pause();
+}
+audio.addEventListener('play',()=>bars.classList.add('playing'));
+audio.addEventListener('pause',()=>bars.classList.remove('playing'));
+
+/* Tree leaves grow in stages */
+const leafGroup=document.getElementById('leaves');
+const leafPts=[[250,75],[220,95],[280,100],[185,120],[315,125],[145,145],[355,145],[105,175],[395,180],[175,175],[325,175],[210,145],[275,145],[240,185],[290,210],[150,205],[350,215],[85,210],[415,210],[195,225],[305,240],[235,240],[265,260],[120,245],[380,255],[180,265],[330,275],[220,295],[285,300],[155,300],[350,310],[100,270],[405,275],[240,115],[300,120],[130,125],[370,130],[205,195],[285,190],[165,235],[345,235],[225,265],[270,285],[200,320],[300,320]];
+let grown=0;
+function addLeaf(){
+  if(grown>=leafPts.length)return;
+  let [x,y]=leafPts[grown],p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M0 -9 C-15 -23 -28 -5 0 15 C28 -5 15 -23 0 -9Z');
+  p.setAttribute('transform',`translate(${x} ${y}) rotate(${grown*37%360}) scale(${.8+(grown%3)*.12})`);
+  p.setAttribute('fill',['#e5a8c1','#d8a8ce','#f1d4ac','#a9bba9'][grown%4]);
+  p.setAttribute('stroke','#fff0d9');p.setAttribute('stroke-width','.6');leafGroup.appendChild(p);grown++;
+}
+function growTree(){
+  for(let i=0;i<5;i++)addLeaf();
+  document.getElementById('treeStatus').textContent=grown+' heart-shaped leaves have grown.';
+}
+for(let i=0;i<12;i++)addLeaf();
+function clock(){
+  let d=new Date();
+  document.getElementById('clock').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+}
+clock();setInterval(clock,1000);
+
+/* Claw machine */
+const gifts=[['🧸','A tiny teddy bear, because you deserve comfort and warmth.'],['🌹','A rose for someone who makes ordinary days bloom.'],['💎','A little diamond for your one-of-a-kind sparkle.'],['🎀','A ribbon tied around a thousand birthday wishes.'],['🍓','A sweet treat for the sweetest birthday girl.'],['👑','A crown for the queen of this little universe.'],['🌙','A moon, because you make nights feel magical.'],['💌','A letter full of all the things words cannot say.']];
+function grabGift(){
+  let a=document.getElementById('clawArm');a.style.top='175px';
+  setTimeout(()=>{
+    let g=gifts[Math.floor(Math.random()*gifts.length)];
+    document.getElementById('prize').textContent=g[0];document.getElementById('prizeText').textContent=g[1];a.style.top='135px';
+  },650);
+}
+
+/* 50 reasons jar */
+const reasons=['Your kindness','Your beautiful smile','Your laugh','Your patience','Your determination','Your caring heart','Your honesty','Your little jokes','Your courage','Your warmth','Your curiosity','Your creativity','Your thoughtful words','Your individuality','Your gentle nature','Your ambition','Your resilience','Your sense of humour','Your way of listening','Your hopeful spirit','Your enthusiasm','Your intelligence','Your sincerity','Your compassion','Your confidence','Your dreams','Your little expressions','Your energy','Your loyalty','Your perspective','Your strength','Your sweetness','Your curiosity about life','Your ability to brighten a day','Your unique style','Your thoughtful gestures','Your beautiful mind','Your willingness to grow','Your sense of wonder','Your authenticity','Your soft heart','Your brave choices','Your lovely voice','Your determination to learn','Your kindness to others','Your little habits','Your positivity','Your personality','Simply being yourself','The fact that you're you.'];
+let reasonIndex=0;
+function releaseReason(){
+  if(reasonIndex>=50)return;
+  let d=document.createElement('div');d.className='reason';d.textContent=(reasonIndex+1)+'. '+reasons[reasonIndex];
+  document.getElementById('reasonList').prepend(d);reasonIndex++;
+  document.getElementById('reasonCount').textContent=reasonIndex+' / 50 reasons revealed';
+  document.getElementById('jar').style.transform='scale(1.12)';setTimeout(()=>document.getElementById('jar').style.transform='',180);
+}
+
+/* Clickable universe */
+const universe=document.getElementById('universe');
+const starReasons=['You make ordinary moments feel special.','Your smile can brighten a difficult day.','You have a beautiful way of caring.','You inspire me to keep growing.','You make conversations memorable.','Your dreams deserve the whole sky.','You bring warmth into my world.','You are wonderfully one of a kind.','Your laughter is a little melody.','You make this universe feel brighter.','You have so much potential.','You deserve every good thing.'];
+starReasons.forEach((r,i)=>{
+  let s=document.createElement('span');s.className='uStar';s.textContent='✦';
+  s.style.left=(8+(i*37)%85)+'%';s.style.top=(8+(i*53)%78)+'%';
+  s.onclick=()=>document.getElementById('universeNote').textContent=r;universe.appendChild(s);
+});
+
+/* Butterflies */
+const butterflies=['🦋','🦋','🦋','🦋','🦋','🦋'];
+const compliments=['You are genuinely special.','Your smile is a little work of art.','You deserve to feel celebrated.','Your kindness is beautiful.','You have your own kind of magic.','Never stop believing in your dreams.'];
+butterflies.forEach((b,i)=>{
+  let el=document.createElement('span');el.className='butterfly';el.textContent=b;
+  el.style.left=(8+i*15)+'%';el.style.top=(20+(i%3)*25)+'%';el.style.animationDelay=(i*.4)+'s';
+  el.onclick=()=>document.getElementById('butterflyNote').textContent=compliments[i];
+  document.getElementById('butterflyArea').appendChild(el);
+});
+
+/* Kisses */
+function kissRain(){
+  let em=['💋','😘','💗','💕','❤️','💞','🌹'];
+  for(let i=0;i<110;i++){
+    let e=document.createElement('div');e.className='kiss';e.textContent=em[Math.floor(Math.random()*em.length)];
+    e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*28)+'px';
+    e.style.animationDuration=(2.5+Math.random()*4)+'s';e.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),8000);
+  }
+  document.getElementById('kissText').textContent='A whole universe of kisses, all for you! 💋';
+}
+
+/* Arrow game */
+let hits=0,busy=false;
+function shoot(){
+  if(busy||hits>=3)return;busy=true;
+  let a=document.getElementById('arrow');a.classList.remove('fly');void a.offsetWidth;a.classList.add('fly');
+  setTimeout(()=>{
+    hits++;document.getElementById('arrowStatus').textContent=hits===3?'Bullseye! You have a special place in my heart. ❤️':'Hits: '+hits+' / 3';
+    a.classList.remove('fly');busy=false;
+    if(hits===3){document.getElementById('shootBtn').disabled=true;document.getElementById('arrowNext').disabled=false}
+  },800);
+}
+</script>
+</body>
+</html>
